@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>App Ads Manager</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#eaf0fa;background:#0c1220;color-scheme:dark}body{max-width:1200px;margin:auto;padding:36px 20px}nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}a{color:#9ec4ff}h1{font-size:34px;margin-bottom:6px}p{color:#b5c1d6;line-height:1.6}.badge{border:1px solid #41556c;border-radius:30px;padding:6px 12px;font-size:12px}.toolbar{display:flex;gap:16px;align-items:center;margin:24px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card,article{background:#151f31;border:1px solid #2b3b53;border-radius:14px;padding:20px}.card strong{display:block;font-size:28px;margin-top:12px}.scroll{overflow:auto;margin-top:20px}table{width:100%;border-collapse:collapse;background:#151f31}th,td{text-align:left;padding:16px;border-bottom:1px solid #2b3b53;white-space:nowrap}th{color:#a9bdd8;font-size:12px}td small{display:block;color:#a9bdd8}article{margin:12px 0}button{background:#b0f3d0;color:#10251c;border:0;border-radius:7px;padding:10px 16px;cursor:pointer}button.secondary{background:#293a53;color:#eaf0fa;margin-left:8px}button:disabled{opacity:.5;cursor:default}#error{color:#ffb9b9}code{color:#b0f3d0}.note{font-size:13px}label{cursor:pointer}
+</style>
+<nav><a href="/">← Sellbird</a><span class="badge">READ-ONLY GOOGLE ADS</span></nav>
+<h1>App Ads Manager</h1><p>See what your app campaigns cost, measure outcomes, and review the next steps.</p>
+<div class="toolbar"><label><input id="demo" type="checkbox"> Show invented demo data</label><button id="refresh">Refresh report</button></div>
+<p id="error" role="alert"></p><p id="period" aria-live="polite"></p><div id="cards" class="cards"></div><div id="table" class="scroll"></div>
+<h2>Recommendation review queue</h2><p class="note">Review decisions are saved locally. They do not change budgets, bidding, assets, or campaign delivery.</p><div id="queue"></div>
+<p class="note">Conversion-value ROAS reflects values reported by Google Ads; it is not independently verified profit or revenue. CPI requires explicit install-action mapping. Recent days are excluded according to your reporting delay.</p>
+<script src="/static/auth.js"></script>
+<script>
+const $=id=>document.getElementById(id);let current;
+function el(tag,text){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;}
+function number(v){return v===null||v===undefined?'—':new Intl.NumberFormat(undefined,{maximumFractionDigits:2}).format(v);}
+function money(v){return v===null||v===undefined?'—':new Intl.NumberFormat(undefined,{style:'currency',currency:current.currency}).format(v);}
+async function load(){
+ $('error').textContent='';$('refresh').disabled=true;
+ try{const response=await authFetch('/api/app-ads/report?demo='+$('demo').checked);if(!response.ok)throw Error('Could not load report. Check your dashboard session.');current=await response.json();
+ for(const id of ['cards','table','queue'])$(id).replaceChildren();
+ if(current.empty){$('period').textContent='No live report yet. Run app-ads sync after configuring your account, or enable demo data.';return;}
+ $('period').textContent=(current.demo?'DEMO · ':'LIVE · ')+current.start+' to '+current.end+' · '+current.currency+' · '+current.timezone+' · Synced '+current.synced_at;
+ const sums=current.campaigns.reduce((s,c)=>({spend:s.spend+c.spend,conversions:s.conversions+c.conversions,value:s.value+c.conversion_value}),{spend:0,conversions:0,value:0});
+ for(const [title,value] of [['Spend',money(sums.spend)],['Primary conversions',number(sums.conversions)],['Conversion-value ROAS',sums.spend?number(sums.value/sums.spend)+'×':'—'],['App campaigns',number(current.campaigns.length)]]){const card=el('div');card.className='card';card.append(el('span',title),el('strong',value));$('cards').append(card);}
+ const table=el('table'),head=el('tr');for(const title of ['Campaign / app','Status','Spend','Installs','CPI','Conversions','CPA','Value ROAS'])head.append(el('th',title));const thead=el('thead');thead.append(head);table.append(thead);const body=el('tbody');
+ for(const c of current.campaigns){const row=el('tr'),name=el('td',c.name);name.append(el('small',c.app_id));row.append(name);for(const value of [c.status,money(c.spend),number(c.installs),money(c.cpi),number(c.conversions),money(c.cpa),c.roas===null?'—':number(c.roas)+'×'])row.append(el('td',value));body.append(row);}table.append(body);$('table').append(table);
+ if(!current.recommendations.length)$('queue').append(el('p','No rules triggered for this reporting period. This does not prove campaign health.'));
+ for(const item of current.recommendations){const article=el('article');article.append(el('strong','Campaign '+item.campaign_id+' · '+item.kind),el('p',item.message),el('p','Status: '+item.decision));if(item.decision==='pending'){for(const [label,decision] of [['Mark reviewed','reviewed'],['Dismiss','dismissed']]){const button=el('button',label);if(decision==='dismissed')button.className='secondary';button.onclick=()=>review(item.position,decision,button);article.append(button);}}$('queue').append(article);}
+ }catch(error){$('error').textContent=error.message;}finally{$('refresh').disabled=false;}
+}
+async function review(position,decision,button){button.disabled=true;try{const response=await authFetch('/api/app-ads/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({report_id:current.id,position,decision,demo:current.demo})});if(!response.ok)throw Error('Could not record review; refresh and try again.');await load();}catch(error){$('error').textContent=error.message;button.disabled=false;}}
+$('refresh').onclick=load;$('demo').onchange=load;load();
+</script></html>
