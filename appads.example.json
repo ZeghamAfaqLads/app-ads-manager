@@ -1,0 +1,25 @@
+{
+  "customer_id": "1234567890",
+  "days": 14,
+  "lag_days": 3,
+  "min_conversions": 30,
+  "min_spend": 50,
+  "apps": {
+    "YOUR_GPS_ANDROID_PACKAGE": {
+      "name": "GPS Voice Navigation",
+      "target_cpi": 1.0,
+      "install_actions": ["customers/1234567890/conversionActions/REPLACE_WITH_NUMERIC_ID"]
+    },
+    "YOUR_QURAN_ANDROID_PACKAGE": {
+      "name": "Quran and Qibla",
+      "target_cpi": 0.8,
+      "install_actions": []
+    },
+    "YOUR_VIDEO_APP_ID": {
+      "name": "AI Video",
+      "target_cpa": 5.0,
+      "target_roas": 1.5,
+      "install_actions": []
+    }
+  }
+}
