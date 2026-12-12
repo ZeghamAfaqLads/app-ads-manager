@@ -58,3 +58,7 @@ sellbird.yaml.*
 harvey.local.yaml
 harvey.local.yaml.*
 harvey.yaml.*
+
+# Local Google Ads account configuration and tokens
+appads.local.json
+google-ads.yaml
