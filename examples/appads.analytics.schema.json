@@ -1,0 +1,1048 @@
+{
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_id": {
+          "title": "Asset Id",
+          "type": "string"
+        },
+        "campaign_id": {
+          "title": "Campaign Id",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "policy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policy"
+        },
+        "prior_impressions": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Prior Impressions",
+          "type": "integer"
+        },
+        "prior_clicks": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Prior Clicks",
+          "type": "integer"
+        },
+        "current_impressions": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Current Impressions",
+          "type": "integer"
+        },
+        "current_clicks": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Current Clicks",
+          "type": "integer"
+        },
+        "comparable_periods": {
+          "default": false,
+          "title": "Comparable Periods",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset_id",
+        "campaign_id",
+        "type"
+      ],
+      "title": "Asset",
+      "type": "object"
+    },
+    "Channel": {
+      "additionalProperties": false,
+      "properties": {
+        "campaign_id": {
+          "title": "Campaign Id",
+          "type": "string"
+        },
+        "spend": {
+          "minimum": 0,
+          "title": "Spend",
+          "type": "number"
+        },
+        "conversions": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversions"
+        },
+        "conversion_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversion Value"
+        },
+        "installs": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Installs"
+        },
+        "install_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Install Action"
+        },
+        "impressions": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Impressions"
+        },
+        "clicks": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clicks"
+        },
+        "channel": {
+          "title": "Channel",
+          "type": "string"
+        }
+      },
+      "required": [
+        "campaign_id",
+        "spend",
+        "channel"
+      ],
+      "title": "Channel",
+      "type": "object"
+    },
+    "Cohort": {
+      "additionalProperties": false,
+      "properties": {
+        "cohort_id": {
+          "title": "Cohort Id",
+          "type": "string"
+        },
+        "campaign_id": {
+          "title": "Campaign Id",
+          "type": "string"
+        },
+        "installed": {
+          "format": "date",
+          "title": "Installed",
+          "type": "string"
+        },
+        "age_days": {
+          "minimum": 0,
+          "title": "Age Days",
+          "type": "integer"
+        },
+        "installs": {
+          "exclusiveMinimum": 0,
+          "title": "Installs",
+          "type": "integer"
+        },
+        "spend": {
+          "exclusiveMinimum": 0,
+          "title": "Spend",
+          "type": "number"
+        },
+        "revenue_d0": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revenue D0"
+        },
+        "revenue_d7": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revenue D7"
+        },
+        "revenue_d30": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revenue D30"
+        },
+        "retained_d7": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retained D7"
+        },
+        "retained_d30": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retained D30"
+        },
+        "ad_impressions_per_user": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ad Impressions Per User"
+        }
+      },
+      "required": [
+        "cohort_id",
+        "campaign_id",
+        "installed",
+        "age_days",
+        "installs",
+        "spend"
+      ],
+      "title": "Cohort",
+      "type": "object"
+    },
+    "Conversion": {
+      "additionalProperties": false,
+      "properties": {
+        "action_id": {
+          "title": "Action Id",
+          "type": "string"
+        },
+        "campaign_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Campaign Id"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "primary": {
+          "title": "Primary",
+          "type": "boolean"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "currency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Currency"
+        },
+        "event_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Key"
+        },
+        "window_days": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window Days"
+        }
+      },
+      "required": [
+        "action_id",
+        "category",
+        "source",
+        "primary"
+      ],
+      "title": "Conversion",
+      "type": "object"
+    },
+    "Country": {
+      "additionalProperties": false,
+      "properties": {
+        "campaign_id": {
+          "title": "Campaign Id",
+          "type": "string"
+        },
+        "spend": {
+          "minimum": 0,
+          "title": "Spend",
+          "type": "number"
+        },
+        "conversions": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversions"
+        },
+        "conversion_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversion Value"
+        },
+        "installs": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Installs"
+        },
+        "install_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Install Action"
+        },
+        "impressions": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Impressions"
+        },
+        "clicks": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clicks"
+        },
+        "country": {
+          "title": "Country",
+          "type": "string"
+        }
+      },
+      "required": [
+        "campaign_id",
+        "spend",
+        "country"
+      ],
+      "title": "Country",
+      "type": "object"
+    },
+    "Curve": {
+      "additionalProperties": false,
+      "properties": {
+        "campaign_id": {
+          "title": "Campaign Id",
+          "type": "string"
+        },
+        "increments": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Increments",
+          "type": "array"
+        },
+        "evidence": {
+          "enum": [
+            "experiment",
+            "observational_model"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "campaign_id",
+        "increments",
+        "evidence"
+      ],
+      "title": "Curve",
+      "type": "object"
+    },
+    "Daily": {
+      "additionalProperties": false,
+      "properties": {
+        "campaign_id": {
+          "title": "Campaign Id",
+          "type": "string"
+        },
+        "spend": {
+          "minimum": 0,
+          "title": "Spend",
+          "type": "number"
+        },
+        "conversions": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversions"
+        },
+        "conversion_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversion Value"
+        },
+        "installs": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Installs"
+        },
+        "install_action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Install Action"
+        },
+        "impressions": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Impressions"
+        },
+        "clicks": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clicks"
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "complete": {
+          "default": true,
+          "title": "Complete",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "campaign_id",
+        "spend",
+        "date"
+      ],
+      "title": "Daily",
+      "type": "object"
+    },
+    "Experiment": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline_rate": {
+          "exclusiveMaximum": 1,
+          "exclusiveMinimum": 0,
+          "title": "Baseline Rate",
+          "type": "number"
+        },
+        "relative_mde": {
+          "exclusiveMinimum": 0,
+          "title": "Relative Mde",
+          "type": "number"
+        },
+        "alpha": {
+          "const": 0.05,
+          "default": 0.05,
+          "title": "Alpha",
+          "type": "number"
+        },
+        "power": {
+          "const": 0.8,
+          "default": 0.8,
+          "title": "Power",
+          "type": "number"
+        }
+      },
+      "required": [
+        "baseline_rate",
+        "relative_mde"
+      ],
+      "title": "Experiment",
+      "type": "object"
+    },
+    "Funnel": {
+      "additionalProperties": false,
+      "properties": {
+        "campaign_id": {
+          "title": "Campaign Id",
+          "type": "string"
+        },
+        "stages": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Stages",
+          "type": "object"
+        },
+        "sequential_unique_users": {
+          "title": "Sequential Unique Users",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "campaign_id",
+        "stages",
+        "sequential_unique_users"
+      ],
+      "title": "Funnel",
+      "type": "object"
+    },
+    "Nowcast": {
+      "additionalProperties": false,
+      "properties": {
+        "metric_key": {
+          "title": "Metric Key",
+          "type": "string"
+        },
+        "age_days": {
+          "minimum": 0,
+          "title": "Age Days",
+          "type": "integer"
+        },
+        "observed": {
+          "minimum": 0,
+          "title": "Observed",
+          "type": "number"
+        }
+      },
+      "required": [
+        "metric_key",
+        "age_days",
+        "observed"
+      ],
+      "title": "Nowcast",
+      "type": "object"
+    },
+    "Reconciliation": {
+      "additionalProperties": false,
+      "properties": {
+        "period": {
+          "title": "Period",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "source_value": {
+          "title": "Source Value",
+          "type": "number"
+        },
+        "imported_value": {
+          "title": "Imported Value",
+          "type": "number"
+        },
+        "same_basis": {
+          "title": "Same Basis",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "period",
+        "source",
+        "currency",
+        "source_value",
+        "imported_value",
+        "same_basis"
+      ],
+      "title": "Reconciliation",
+      "type": "object"
+    },
+    "Release": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "version",
+        "note"
+      ],
+      "title": "Release",
+      "type": "object"
+    },
+    "Revision": {
+      "additionalProperties": false,
+      "properties": {
+        "metric_key": {
+          "title": "Metric Key",
+          "type": "string"
+        },
+        "age_days": {
+          "minimum": 0,
+          "title": "Age Days",
+          "type": "integer"
+        },
+        "observed": {
+          "exclusiveMinimum": 0,
+          "title": "Observed",
+          "type": "number"
+        },
+        "final": {
+          "exclusiveMinimum": 0,
+          "title": "Final",
+          "type": "number"
+        },
+        "cohort_date": {
+          "format": "date",
+          "title": "Cohort Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric_key",
+        "age_days",
+        "observed",
+        "final",
+        "cohort_date"
+      ],
+      "title": "Revision",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "customer_id": {
+      "pattern": "^\\d{10}$",
+      "title": "Customer Id",
+      "type": "string"
+    },
+    "currency": {
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "timezone": {
+      "title": "Timezone",
+      "type": "string"
+    },
+    "start": {
+      "format": "date",
+      "title": "Start",
+      "type": "string"
+    },
+    "end": {
+      "format": "date",
+      "title": "End",
+      "type": "string"
+    },
+    "fetched_at": {
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "attribution_definition": {
+      "title": "Attribution Definition",
+      "type": "string"
+    },
+    "value_basis": {
+      "title": "Value Basis",
+      "type": "string"
+    },
+    "demo": {
+      "default": false,
+      "title": "Demo",
+      "type": "boolean"
+    },
+    "countries": {
+      "items": {
+        "$ref": "#/$defs/Country"
+      },
+      "title": "Countries",
+      "type": "array"
+    },
+    "channels": {
+      "items": {
+        "$ref": "#/$defs/Channel"
+      },
+      "title": "Channels",
+      "type": "array"
+    },
+    "daily": {
+      "items": {
+        "$ref": "#/$defs/Daily"
+      },
+      "title": "Daily",
+      "type": "array"
+    },
+    "conversions": {
+      "items": {
+        "$ref": "#/$defs/Conversion"
+      },
+      "title": "Conversions",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/Asset"
+      },
+      "title": "Assets",
+      "type": "array"
+    },
+    "cohorts": {
+      "items": {
+        "$ref": "#/$defs/Cohort"
+      },
+      "title": "Cohorts",
+      "type": "array"
+    },
+    "funnels": {
+      "items": {
+        "$ref": "#/$defs/Funnel"
+      },
+      "title": "Funnels",
+      "type": "array"
+    },
+    "revisions": {
+      "items": {
+        "$ref": "#/$defs/Revision"
+      },
+      "title": "Revisions",
+      "type": "array"
+    },
+    "nowcasts": {
+      "items": {
+        "$ref": "#/$defs/Nowcast"
+      },
+      "title": "Nowcasts",
+      "type": "array"
+    },
+    "curves": {
+      "items": {
+        "$ref": "#/$defs/Curve"
+      },
+      "title": "Curves",
+      "type": "array"
+    },
+    "reconciliations": {
+      "items": {
+        "$ref": "#/$defs/Reconciliation"
+      },
+      "title": "Reconciliations",
+      "type": "array"
+    },
+    "releases": {
+      "items": {
+        "$ref": "#/$defs/Release"
+      },
+      "title": "Releases",
+      "type": "array"
+    },
+    "experiment": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Experiment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "additional_budget": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Additional Budget"
+    },
+    "monthly_budget": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Monthly Budget"
+    },
+    "monthly_data_complete": {
+      "default": false,
+      "title": "Monthly Data Complete",
+      "type": "boolean"
+    },
+    "anomaly_spend_multiplier": {
+      "default": 2,
+      "exclusiveMinimum": 1,
+      "title": "Anomaly Spend Multiplier",
+      "type": "number"
+    },
+    "minimum_asset_impressions": {
+      "default": 1000,
+      "exclusiveMinimum": 0,
+      "title": "Minimum Asset Impressions",
+      "type": "integer"
+    },
+    "fatigue_ctr_ratio": {
+      "default": 0.7,
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Fatigue Ctr Ratio",
+      "type": "number"
+    }
+  },
+  "required": [
+    "customer_id",
+    "currency",
+    "timezone",
+    "start",
+    "end",
+    "fetched_at",
+    "attribution_definition",
+    "value_basis"
+  ],
+  "title": "Bundle",
+  "type": "object"
+}
