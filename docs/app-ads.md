@@ -53,3 +53,7 @@ The dashboard owner can read reports and review recommendations. Sellbird's agen
 Offline validation used google-ads 35.2.0 (default API v26). The dependency is constrained to SDK major 35. The SDK is optional (`pip install -e ".[ads]"`) and uses its default API version. Keep it updated to a Google-supported SDK/API release. API access levels, quotas and field compatibility can cause live sync failures. This version is offline-tested; your first live sync is still required to validate credentials, query compatibility, and measurement setup. It has no automatic retries or background refresh. Use a single scheduled sync per account and do not publish local databases or credentials.
 
 The original Sellbird Windows/Codex restrictions still apply to its AI outreach engine. This reporting module uses no AI engine and supports Python on Windows, Linux and macOS independently.
+
+## Advanced reviews
+
+See [Advanced app campaign review](app-ads-advanced.md) for detailed live query coverage, private account profiles, snapshot comparisons, analytical imports, cohort/forecast baselines, budget scenarios, local monitoring and dashboard insights. Features requiring additional provider data explicitly report missing inputs. Scheduling produces a plan; no scheduler or external notifications are activated automatically.
