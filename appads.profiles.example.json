@@ -1,0 +1,6 @@
+{
+  "profiles": {
+    "example-one": "accounts/example-one",
+    "example-two": "accounts/example-two"
+  }
+}
