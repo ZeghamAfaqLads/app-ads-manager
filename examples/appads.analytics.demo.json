@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "customer_id": "0000000000",
+  "currency": "USD",
+  "timezone": "Asia/Karachi",
+  "start": "2026-01-01",
+  "end": "2026-01-31",
+  "fetched_at": "2026-02-01T12:00:00+05:00",
+  "attribution_definition": "invented-demo-v1",
+  "value_basis": "invented-cumulative-revenue",
+  "demo": true,
+  "countries": [
+    {
+      "campaign_id": "demo-a",
+      "country": "Example country",
+      "spend": 100,
+      "conversions": 40,
+      "conversion_value": 60,
+      "installs": 30,
+      "install_action": "demo-install-action"
+    }
+  ],
+  "channels": [
+    {
+      "campaign_id": "demo-a",
+      "channel": "Example channel",
+      "spend": 100,
+      "conversions": 40,
+      "conversion_value": 60
+    }
+  ],
+  "daily": [
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-01",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-02",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-03",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-04",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-05",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-06",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-07",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-08",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-09",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-10",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-11",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-12",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-13",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-14",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-15",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-16",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-17",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-18",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-19",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-20",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-21",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-22",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-23",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-24",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-25",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-26",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-27",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-28",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-29",
+      "spend": 30,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-30",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    },
+    {
+      "campaign_id": "demo-a",
+      "date": "2026-01-31",
+      "spend": 10,
+      "conversions": 5,
+      "conversion_value": 6
+    }
+  ],
+  "conversions": [
+    {
+      "action_id": "demo-purchase",
+      "campaign_id": "demo-a",
+      "category": "PURCHASE",
+      "source": "invented",
+      "primary": true,
+      "count": 5,
+      "value": 0,
+      "currency": "USD"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "demo-video",
+      "campaign_id": "demo-a",
+      "type": "VIDEO",
+      "prior_impressions": 2000,
+      "prior_clicks": 100,
+      "current_impressions": 2000,
+      "current_clicks": 20,
+      "comparable_periods": true,
+      "label": "LOW"
+    }
+  ],
+  "cohorts": [
+    {
+      "cohort_id": "demo-0",
+      "campaign_id": "demo-a",
+      "installed": "2025-10-01",
+      "age_days": 60,
+      "installs": 100,
+      "spend": 100,
+      "revenue_d0": 10,
+      "revenue_d7": 50,
+      "revenue_d30": 110,
+      "retained_d7": 30,
+      "retained_d30": 10,
+      "ad_impressions_per_user": 4
+    },
+    {
+      "cohort_id": "demo-1",
+      "campaign_id": "demo-a",
+      "installed": "2025-10-02",
+      "age_days": 60,
+      "installs": 100,
+      "spend": 100,
+      "revenue_d0": 10,
+      "revenue_d7": 50,
+      "revenue_d30": 110,
+      "retained_d7": 30,
+      "retained_d30": 10,
+      "ad_impressions_per_user": 4
+    },
+    {
+      "cohort_id": "demo-2",
+      "campaign_id": "demo-a",
+      "installed": "2025-10-03",
+      "age_days": 60,
+      "installs": 100,
+      "spend": 100,
+      "revenue_d0": 10,
+      "revenue_d7": 50,
+      "revenue_d30": 110,
+      "retained_d7": 30,
+      "retained_d30": 10,
+      "ad_impressions_per_user": 4
+    },
+    {
+      "cohort_id": "demo-3",
+      "campaign_id": "demo-a",
+      "installed": "2025-10-04",
+      "age_days": 60,
+      "installs": 100,
+      "spend": 100,
+      "revenue_d0": 10,
+      "revenue_d7": 50,
+      "revenue_d30": 110,
+      "retained_d7": 30,
+      "retained_d30": 10,
+      "ad_impressions_per_user": 4
+    },
+    {
+      "cohort_id": "demo-4",
+      "campaign_id": "demo-a",
+      "installed": "2025-10-05",
+      "age_days": 60,
+      "installs": 100,
+      "spend": 100,
+      "revenue_d0": 10,
+      "revenue_d7": 50,
+      "revenue_d30": 110,
+      "retained_d7": 30,
+      "retained_d30": 10,
+      "ad_impressions_per_user": 4
+    },
+    {
+      "cohort_id": "demo-5",
+      "campaign_id": "demo-a",
+      "installed": "2025-10-06",
+      "age_days": 60,
+      "installs": 100,
+      "spend": 100,
+      "revenue_d0": 10,
+      "revenue_d7": 50,
+      "revenue_d30": 110,
+      "retained_d7": 30,
+      "retained_d30": 10,
+      "ad_impressions_per_user": 4
+    }
+  ],
+  "funnels": [
+    {
+      "campaign_id": "demo-a",
+      "stages": {
+        "installs": 100,
+        "onboarding": 70,
+        "trial": 20,
+        "purchase": 5
+      },
+      "sequential_unique_users": true
+    }
+  ],
+  "revisions": [
+    {
+      "metric_key": "demo-purchase",
+      "age_days": 1,
+      "observed": 10,
+      "final": 15,
+      "cohort_date": "2026-01-01"
+    },
+    {
+      "metric_key": "demo-purchase",
+      "age_days": 1,
+      "observed": 10,
+      "final": 15,
+      "cohort_date": "2026-01-02"
+    },
+    {
+      "metric_key": "demo-purchase",
+      "age_days": 1,
+      "observed": 10,
+      "final": 15,
+      "cohort_date": "2026-01-03"
+    },
+    {
+      "metric_key": "demo-purchase",
+      "age_days": 1,
+      "observed": 10,
+      "final": 15,
+      "cohort_date": "2026-01-04"
+    },
+    {
+      "metric_key": "demo-purchase",
+      "age_days": 1,
+      "observed": 10,
+      "final": 15,
+      "cohort_date": "2026-01-05"
+    }
+  ],
+  "nowcasts": [
+    {
+      "metric_key": "demo-purchase",
+      "age_days": 1,
+      "observed": 4
+    }
+  ],
+  "curves": [
+    {
+      "campaign_id": "demo-a",
+      "increments": [
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          8
+        ]
+      ],
+      "evidence": "experiment"
+    },
+    {
+      "campaign_id": "demo-b",
+      "increments": [
+        [
+          10,
+          10
+        ]
+      ],
+      "evidence": "observational_model"
+    }
+  ],
+  "additional_budget": 25,
+  "monthly_budget": 400,
+  "monthly_data_complete": true,
+  "reconciliations": [
+    {
+      "period": "2026-01",
+      "source": "invented-source",
+      "currency": "USD",
+      "source_value": 100,
+      "imported_value": 90,
+      "same_basis": true
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-01-15",
+      "version": "demo-1.0",
+      "note": "Invented release"
+    }
+  ],
+  "experiment": {
+    "baseline_rate": 0.1,
+    "relative_mde": 0.2
+  }
+}
