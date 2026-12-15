@@ -1,6 +1,6 @@
 {
   "customer_id": "1234567890",
-  "days": 14,
+  "days": 30,
   "lag_days": 3,
   "min_conversions": 30,
   "min_spend": 50,

@@ -20,7 +20,7 @@ def customer_id(value):
 @dataclass
 class Settings:
     customer_id: str
-    days: int = 14
+    days: int = 30
     lag_days: int = 3
     min_conversions: float = 30
     min_spend: float = 50
