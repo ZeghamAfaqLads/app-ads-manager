@@ -4,21 +4,26 @@
 </style>
 <nav><a href="/">← Sellbird</a><span class="badge">READ-ONLY GOOGLE ADS</span></nav>
 <h1>App Ads Manager</h1><p>See what your app campaigns cost, measure outcomes, and review the next steps.</p>
-<div class="toolbar"><label><input id="demo" type="checkbox"> Show invented demo data</label><button id="refresh">Refresh report</button></div>
+<div class="toolbar"><label>Account <select id="profile"><option value="">Default account</option></select></label><label><input id="demo" type="checkbox"> Show invented demo data</label><button id="refresh">Refresh report</button></div>
 <p id="error" role="alert"></p><p id="period" aria-live="polite"></p><div id="cards" class="cards"></div><div id="table" class="scroll"></div>
+<section aria-labelledby="insights-title"><h2 id="insights-title">Advanced insights</h2>
+<p class="note">Each analysis shows its data coverage. Forecasts and scenarios are estimates, and never change campaigns.</p>
+<div id="insights"></div></section>
+<details><summary>Saved report history</summary><div id="history" class="scroll"></div></details>
 <h2>Recommendation review queue</h2><p class="note">Review decisions are saved locally. They do not change budgets, bidding, assets, or campaign delivery.</p><div id="queue"></div>
 <p class="note">Conversion-value ROAS reflects values reported by Google Ads; it is not independently verified profit or revenue. CPI requires explicit install-action mapping. Recent days are excluded according to your reporting delay.</p>
 <script src="/static/auth.js"></script>
 <script>
 const $=id=>document.getElementById(id);let current;
+function query(){return '?demo='+$('demo').checked+($('profile').value?'&profile='+encodeURIComponent($('profile').value):'');}
 function el(tag,text){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;}
 function number(v){return v===null||v===undefined?'—':new Intl.NumberFormat(undefined,{maximumFractionDigits:2}).format(v);}
 function money(v){return v===null||v===undefined?'—':new Intl.NumberFormat(undefined,{style:'currency',currency:current.currency}).format(v);}
 async function load(){
  $('error').textContent='';$('refresh').disabled=true;
- try{const response=await authFetch('/api/app-ads/report?demo='+$('demo').checked);if(!response.ok)throw Error('Could not load report. Check your dashboard session.');current=await response.json();
- for(const id of ['cards','table','queue'])$(id).replaceChildren();
- if(current.empty){$('period').textContent='No live report yet. Run app-ads sync after configuring your account, or enable demo data.';return;}
+ try{const response=await authFetch('/api/app-ads/report'+query());if(!response.ok)throw Error('Could not load report. Check your dashboard session.');current=await response.json();
+ for(const id of ['cards','table','queue','insights','history'])$(id).replaceChildren();
+ if(current.empty){$('period').textContent='No live report yet. Run app-ads sync after configuring your account, or enable demo data.';await loadInsights();return;}
  $('period').textContent=(current.demo?'DEMO · ':'LIVE · ')+current.start+' to '+current.end+' · '+current.currency+' · '+current.timezone+' · Synced '+current.synced_at;
  const sums=current.campaigns.reduce((s,c)=>({spend:s.spend+c.spend,conversions:s.conversions+c.conversions,value:s.value+c.conversion_value}),{spend:0,conversions:0,value:0});
  for(const [title,value] of [['Spend',money(sums.spend)],['Primary conversions',number(sums.conversions)],['Conversion-value ROAS',sums.spend?number(sums.value/sums.spend)+'×':'—'],['App campaigns',number(current.campaigns.length)]]){const card=el('div');card.className='card';card.append(el('span',title),el('strong',value));$('cards').append(card);}
@@ -26,8 +31,24 @@ async function load(){
  for(const c of current.campaigns){const row=el('tr'),name=el('td',c.name);name.append(el('small',c.app_id));row.append(name);for(const value of [c.status,money(c.spend),number(c.installs),money(c.cpi),number(c.conversions),money(c.cpa),c.roas===null?'—':number(c.roas)+'×'])row.append(el('td',value));body.append(row);}table.append(body);$('table').append(table);
  if(!current.recommendations.length)$('queue').append(el('p','No rules triggered for this reporting period. This does not prove campaign health.'));
  for(const item of current.recommendations){const article=el('article');article.append(el('strong','Campaign '+item.campaign_id+' · '+item.kind),el('p',item.message),el('p','Status: '+item.decision));if(item.decision==='pending'){for(const [label,decision] of [['Mark reviewed','reviewed'],['Dismiss','dismissed']]){const button=el('button',label);if(decision==='dismissed')button.className='secondary';button.onclick=()=>review(item.position,decision,button);article.append(button);}}$('queue').append(article);}
+ await loadInsights();
  }catch(error){$('error').textContent=error.message;}finally{$('refresh').disabled=false;}
 }
-async function review(position,decision,button){button.disabled=true;try{const response=await authFetch('/api/app-ads/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({report_id:current.id,position,decision,demo:current.demo})});if(!response.ok)throw Error('Could not record review; refresh and try again.');await load();}catch(error){$('error').textContent=error.message;button.disabled=false;}}
-$('refresh').onclick=load;$('demo').onchange=load;load();
+const titles={action_proposals:'Suggested next steps',tracking:'Tracking checks',countries:'Country performance',creatives:'Creative delivery and fatigue',cohorts:'Cohort payback and retention',forecast:'Revenue forecast baseline',budget_scenarios:'Additional budget scenarios',funnels:'Conversion funnel',conversion_delay:'Conversion delay',reconciliation:'Revenue reconciliation',anomalies:'Spend alerts',pacing:'Monthly budget pacing',release_monitoring:'App releases',ad_load_tradeoffs:'Ad exposure and retention',incrementality_plan:'Incrementality test planning',cross_channel:'Channel comparison'};
+function dataTable(rows){const table=el('table');if(!rows.length){table.append(el('caption','No findings in the supplied data.'));return table;}
+ const keys=[...new Set(rows.flatMap(row=>Object.keys(row)))];const head=el('tr');for(const key of keys)head.append(el('th',key.replaceAll('_',' ')));table.append(head);
+ for(const row of rows){const tr=el('tr');for(const key of keys){let value=row[key];if(typeof value==='object'&&value!==null)value=JSON.stringify(value);tr.append(el('td',value===null||value===undefined?'—':String(value)));}table.append(tr);}return table;}
+function analysisCards(data,label){const wrap=el('section');wrap.append(el('h3',label));if(!data){wrap.append(el('p','No advanced analysis saved yet. Refresh from the reporting application or import an aggregate data bundle.'));return wrap;}
+ wrap.append(el('p',data.customer_id+' · '+data.start+' to '+data.end+' · '+data.currency+' · '+data.timezone+(data.demo?' · DEMO':'')));
+ for(const [key,title] of Object.entries(titles)){const section=data[key];if(!section)continue;const details=el('details');details.append(el('summary',title+' · '+(section.status==='available'?'Available':'Missing data')));if(section.missing)details.append(el('p',section.missing));if(section.note)details.append(el('p',section.note));if(section.rows?.length){const scroll=el('div');scroll.className='scroll';scroll.append(dataTable(section.rows));details.append(scroll);}else if(section.status==='available')details.append(el('p','No findings in the supplied data.'));wrap.append(details);}return wrap;}
+async function loadInsights(){const response=await authFetch('/api/app-ads/insights'+query());if(!response.ok)throw Error('Advanced insights could not be loaded.');const data=await response.json();
+ $('insights').append(analysisCards(data.analysis,'Latest account analysis'));if(data.imported_analysis)$('insights').append(analysisCards(data.imported_analysis,'Imported aggregate analysis'));
+ if(data.comparison){const details=el('details');details.append(el('summary','Comparison with previous snapshot'));details.append(el('p',data.comparison.missing||data.comparison.comparison_type));if(data.comparison.note)details.append(el('p',data.comparison.note));if(data.comparison.rows?.length){const scroll=el('div');scroll.className='scroll';scroll.append(dataTable(data.comparison.rows));details.append(scroll);}$('insights').append(details);}
+ if(Object.keys(data.sources||{}).length){const details=el('details');details.append(el('summary','Data coverage'));details.append(dataTable(Object.entries(data.sources).map(([source,value])=>({source,...value}))));$('insights').append(details);}
+ if(data.changes?.length){const details=el('details');details.append(el('summary','Recent account changes'));details.append(dataTable(data.changes.map(row=>row.changeEvent||row)));$('insights').append(details);}
+ if(data.outcomes?.length){const details=el('details');details.append(el('summary','Recommendation follow-up'));details.append(dataTable(data.outcomes));$('insights').append(details);}
+ const historyResponse=await authFetch('/api/app-ads/history'+query());if(historyResponse.ok){const rows=await historyResponse.json();$('history').append(dataTable(rows.map(r=>({period:r.start+' to '+r.end,synced:r.synced_at,currency:r.currency,campaigns:r.campaigns.length}))));}}
+async function review(position,decision,button){button.disabled=true;try{const response=await authFetch('/api/app-ads/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({report_id:current.id,position,decision,demo:current.demo,profile:$('profile').value||null})});if(!response.ok)throw Error('Could not record review; refresh and try again.');await load();}catch(error){$('error').textContent=error.message;button.disabled=false;}}
+$('refresh').onclick=load;$('demo').onchange=load;$('profile').onchange=load;
+async function start(){try{const r=await authFetch('/api/app-ads/profiles');if(r.ok){for(const p of await r.json()){const option=el('option',p.name+' · '+p.customer_id);option.value=p.name;$('profile').append(option);}}}catch{}await load();}start();
 </script></html>
