@@ -62,3 +62,7 @@ harvey.yaml.*
 # Local Google Ads account configuration and tokens
 appads.local.json
 google-ads.yaml
+
+# Private analytics and account profiles
+appads.profiles.local.json
+appads.analytics.local.json
